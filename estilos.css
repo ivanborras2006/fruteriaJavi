@@ -25,7 +25,6 @@ a:hover {
     padding: 32px 20px 44px;
 }
 
-/* Portada (index.html) */
 .portada {
     background-color: #ffffff;
     border: 1px solid #d9e0dc;
@@ -63,7 +62,6 @@ a:hover {
     flex-wrap: wrap;
 }
 
-/* Botones */
 .boton {
     display: inline-block;
     padding: 10px 18px;
@@ -88,7 +86,6 @@ a:hover {
     background-color: #152a33;
 }
 
-/* Títulos de página */
 .titulo-pagina {
     display: flex;
     align-items: baseline;
@@ -108,7 +105,6 @@ a:hover {
     font-weight: 600;
 }
 
-/* Mensajes */
 .mensaje {
     padding: 12px 15px;
     margin-bottom: 18px;
@@ -129,7 +125,6 @@ a:hover {
     color: #7c2424;
 }
 
-/* Tabla de catálogo */
 .tabla-contenedor {
     background-color: #ffffff;
     border: 1px solid #d9e0dc;
@@ -181,7 +176,6 @@ tbody tr:hover {
     color: #666;
 }
 
-/* Formulario de cantidad en tabla */
 .form-cantidad {
     display: flex;
     align-items: center;
@@ -209,7 +203,6 @@ tbody tr:hover {
     background-color: #152a33;
 }
 
-/* Panel eliminar */
 .panel-eliminar {
     margin-top: 24px;
     background-color: #ffffff;
@@ -264,7 +257,6 @@ tbody tr:hover {
     background-color: #922d2d;
 }
 
-/* Formulario inventario */
 .form-caja {
     background-color: #ffffff;
     border: 1px solid #d9e0dc;
@@ -307,7 +299,6 @@ tbody tr:hover {
     border-color: #2e6b2e;
 }
 
-/* Enlaces inferiores */
 .volver {
     margin-top: 22px;
     font-size: 0.95rem;

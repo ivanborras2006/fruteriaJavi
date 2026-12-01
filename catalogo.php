@@ -6,7 +6,11 @@ $es_error = false;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (isset($_POST["eliminar"])) {
-        $nombre_eliminar = trim($_POST["nombre_eliminar"] ?? "");
+        $nombre_eliminar = "";
+        if (isset($_POST["nombre_eliminar"])) {
+            $nombre_eliminar = trim($_POST["nombre_eliminar"]);
+        }
+
         if ($nombre_eliminar !== "") {
             $stmt = $conn->prepare("DELETE FROM frutas WHERE nombre = ?");
             $stmt->bind_param("s", $nombre_eliminar);
@@ -26,8 +30,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (isset($_POST["actualizar"])) {
-        $id = (int)($_POST["id"] ?? 0);
-        $cantidad_raw = $_POST["cantidad"] ?? "";
+        $id = 0;
+        if (isset($_POST["id"])) {
+            $id = (int)$_POST["id"];
+        }
+
+        $cantidad_raw = "";
+        if (isset($_POST["cantidad"])) {
+            $cantidad_raw = $_POST["cantidad"];
+        }
+
         if ($id > 0 && is_numeric($cantidad_raw) && (int)$cantidad_raw >= 0) {
             $cantidad = (int)$cantidad_raw;
             $stmt = $conn->prepare("UPDATE frutas SET cantidad = ? WHERE id = ?");
@@ -43,7 +55,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 $resultado = $conn->query("SELECT id, nombre, precio, cantidad, imagen FROM frutas ORDER BY id ASC");
-$total_frutas = $resultado ? $resultado->num_rows : 0;
+
+if ($resultado) {
+    $total_frutas = $resultado->num_rows;
+} else {
+    $total_frutas = 0;
+}
+
+if ($total_frutas === 1) {
+    $texto_productos = "1 producto";
+} else {
+    $texto_productos = $total_frutas . " productos";
+}
+
+if ($es_error) {
+    $clase_mensaje = "error";
+} else {
+    $clase_mensaje = "exito";
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -57,14 +86,14 @@ $total_frutas = $resultado ? $resultado->num_rows : 0;
     <main class="contenedor">
         <div class="titulo-pagina">
             <h1>Catálogo de frutas</h1>
-            <span class="contador"><?php echo $total_frutas; ?> producto<?php echo $total_frutas === 1 ? "" : "s"; ?></span>
+            <span class="contador"><?php echo $texto_productos; ?></span>
         </div>
 
-        <?php if ($mensaje !== ""): ?>
-            <div class="mensaje <?php echo $es_error ? "error" : "exito"; ?>">
+        <?php if ($mensaje !== "") { ?>
+            <div class="mensaje <?php echo $clase_mensaje; ?>">
                 <?php echo htmlspecialchars($mensaje); ?>
             </div>
-        <?php endif; ?>
+        <?php } ?>
 
         <div class="tabla-contenedor">
             <table>
@@ -77,8 +106,8 @@ $total_frutas = $resultado ? $resultado->num_rows : 0;
                     </tr>
                 </thead>
                 <tbody>
-                    <?php if ($resultado && $resultado->num_rows > 0): ?>
-                        <?php while ($fila = $resultado->fetch_assoc()): ?>
+                    <?php if ($resultado && $resultado->num_rows > 0) { ?>
+                        <?php while ($fila = $resultado->fetch_assoc()) { ?>
                             <tr>
                                 <td class="nombre-fruta"><?php echo htmlspecialchars($fila["nombre"]); ?></td>
                                 <td><?php echo number_format((float)$fila["precio"], 2, ",", "."); ?> €</td>
@@ -93,14 +122,14 @@ $total_frutas = $resultado ? $resultado->num_rows : 0;
                                     <img class="foto-fruta" src="<?php echo htmlspecialchars($fila["imagen"]); ?>" alt="<?php echo htmlspecialchars($fila["nombre"]); ?>">
                                 </td>
                             </tr>
-                        <?php endwhile; ?>
-                    <?php else: ?>
+                        <?php } ?>
+                    <?php } else { ?>
                         <tr>
                             <td colspan="4" class="vacio">
                                 No hay frutas en el catálogo todavía. <a href="inventario.php">Añade la primera desde Inventario</a>.
                             </td>
                         </tr>
-                    <?php endif; ?>
+                    <?php } ?>
                 </tbody>
             </table>
         </div>

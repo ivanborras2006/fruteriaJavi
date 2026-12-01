@@ -9,10 +9,18 @@ $cantidad = "";
 $imagen = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $nombre = trim($_POST["nombre"] ?? "");
-    $precio = trim($_POST["precio"] ?? "");
-    $cantidad = trim($_POST["cantidad"] ?? "");
-    $imagen = trim($_POST["imagen"] ?? "");
+    if (isset($_POST["nombre"])) {
+        $nombre = trim($_POST["nombre"]);
+    }
+    if (isset($_POST["precio"])) {
+        $precio = trim($_POST["precio"]);
+    }
+    if (isset($_POST["cantidad"])) {
+        $cantidad = trim($_POST["cantidad"]);
+    }
+    if (isset($_POST["imagen"])) {
+        $imagen = trim($_POST["imagen"]);
+    }
 
     $precio_valido = is_numeric($precio) && (float)$precio >= 0;
     $cantidad_valida = filter_var($cantidad, FILTER_VALIDATE_INT) !== false && (int)$cantidad >= 0;
@@ -40,13 +48,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $es_error = true;
     }
 }
+
+if ($es_error) {
+    $clase_mensaje = "error";
+} else {
+    $clase_mensaje = "exito";
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventario - Frutería Borrás</title>
+    <title>Frutería Borrás</title>
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -55,19 +69,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <h1>Añadir nuevo producto</h1>
         </div>
 
-        <?php if ($mensaje !== ""): ?>
-            <div class="mensaje <?php echo $es_error ? "error" : "exito"; ?>">
+        <?php if ($mensaje !== "") { ?>
+            <div class="mensaje <?php echo $clase_mensaje; ?>">
                 <?php echo htmlspecialchars($mensaje); ?>
-                <?php if (!$es_error): ?>
+                <?php if (!$es_error) { ?>
                     <a href="catalogo.php">Ver en el catálogo</a>
-                <?php endif; ?>
+                <?php } ?>
             </div>
-        <?php endif; ?>
+        <?php } ?>
 
         <form class="form-caja" method="POST" action="inventario.php">
             <div class="campo">
                 <label for="nombre">Nombre</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Ej: Naranja de Valencia" value="<?php echo htmlspecialchars($nombre); ?>" required>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Manzana" value="<?php echo htmlspecialchars($nombre); ?>" required>
             </div>
 
             <div class="fila-campos">
@@ -84,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <div class="campo">
                 <label for="imagen">URL de la imagen</label>
-                <input type="text" id="imagen" name="imagen" placeholder="https://ejemplo.com/naranja.jpg" value="<?php echo htmlspecialchars($imagen); ?>" required>
+                <input type="text" id="imagen" name="imagen" placeholder="https://ejemplo.com/manzana.jpg" value="<?php echo htmlspecialchars($imagen); ?>" required>
             </div>
 
             <button type="submit" class="boton">Guardar</button>
