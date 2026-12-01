@@ -1,0 +1,103 @@
+<?php
+require_once "conexion.php";
+
+$mensaje = "";
+$es_error = false;
+$nombre = "";
+$precio = "";
+$cantidad = "";
+$imagen = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nombre = trim($_POST["nombre"] ?? "");
+    $precio = trim($_POST["precio"] ?? "");
+    $cantidad = trim($_POST["cantidad"] ?? "");
+    $imagen = trim($_POST["imagen"] ?? "");
+
+    $precio_valido = is_numeric($precio) && (float)$precio >= 0;
+    $cantidad_valida = filter_var($cantidad, FILTER_VALIDATE_INT) !== false && (int)$cantidad >= 0;
+
+    if ($nombre !== "" && $precio_valido && $cantidad_valida && $imagen !== "") {
+        $precio_num = (float)$precio;
+        $cantidad_num = (int)$cantidad;
+
+        $stmt = $conn->prepare("INSERT INTO frutas (nombre, precio, cantidad, imagen) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("sdis", $nombre, $precio_num, $cantidad_num, $imagen);
+
+        if ($stmt->execute()) {
+            $mensaje = "Producto \"" . $nombre . "\" guardado correctamente.";
+            $nombre = "";
+            $precio = "";
+            $cantidad = "";
+            $imagen = "";
+        } else {
+            $mensaje = "Error al guardar el producto en la base de datos.";
+            $es_error = true;
+        }
+        $stmt->close();
+    } else {
+        $mensaje = "Por favor, rellena todos los campos con valores válidos.";
+        $es_error = true;
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Frutería Borrás</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <main class="contenedor">
+        <div class="titulo-pagina">
+            <h1>Añadir nuevo producto</h1>
+        </div>
+
+        <?php if ($mensaje !== ""): ?>
+            <div class="mensaje <?php echo $es_error ? "error" : "exito"; ?>">
+                <?php echo htmlspecialchars($mensaje); ?>
+                <?php if (!$es_error): ?>
+                    <a href="catalogo.php">Ver en el catálogo</a>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
+
+        <form class="form-caja" method="POST" action="inventario.php">
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Naranja de Valencia" value="<?php echo htmlspecialchars($nombre); ?>" required>
+            </div>
+
+            <div class="fila-campos">
+                <div class="campo">
+                    <label for="precio">Precio (€)</label>
+                    <input type="number" id="precio" name="precio" step="0.01" min="0" placeholder="Ej: 1.95" value="<?php echo htmlspecialchars($precio); ?>" required>
+                </div>
+
+                <div class="campo">
+                    <label for="cantidad">Cantidad</label>
+                    <input type="number" id="cantidad" name="cantidad" min="0" placeholder="Ej: 30" value="<?php echo htmlspecialchars($cantidad); ?>" required>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="imagen">URL de la imagen</label>
+                <input type="text" id="imagen" name="imagen" placeholder="https://ejemplo.com/naranja.jpg" value="<?php echo htmlspecialchars($imagen); ?>" required>
+            </div>
+
+            <button type="submit" class="boton">Guardar</button>
+        </form>
+
+        <div class="volver">
+            <a href="index.html">Volver al inicio</a>
+            <span>|</span>
+            <a href="catalogo.php">Ver catálogo</a>
+        </div>
+    </main>
+</body>
+</html>
+<?php
+$conn->close();
+?>
