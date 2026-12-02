@@ -4,9 +4,9 @@
 
 body {
     margin: 0;
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    background-color: #f4f6f5;
-    color: #2b2b2b;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    background-color: #f3efe7;
+    color: #242424;
 }
 
 a {
@@ -20,114 +20,213 @@ a:hover {
 
 .contenedor {
     width: 100%;
-    max-width: 900px;
+    max-width: 1060px;
     margin: 0 auto;
-    padding: 32px 20px 44px;
+    padding: 36px 20px 50px;
 }
 
-.portada {
+.contenedor-estrecho {
+    max-width: 680px;
+}
+
+.contenedor-inicio {
+    max-width: 860px;
+    padding-top: 64px;
+}
+
+.inicio-panel {
     background-color: #ffffff;
-    border: 1px solid #d9e0dc;
-    border-radius: 6px;
-    padding: 40px 28px;
+    border: 2px solid #1e3a46;
+    padding: 24px;
+}
+
+.inicio-izq {
+    display: inline-block;
+    width: 44%;
+    vertical-align: middle;
     text-align: center;
-    margin-top: 20px;
+    padding: 20px;
 }
 
 .logo-portada {
-    width: 170px;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin-bottom: 12px;
+    width: 240px;
+    max-width: 100%;
+    height: auto;
 }
 
-.portada h1 {
-    margin: 0 0 8px;
-    color: #1e3a46;
-    font-size: 1.8rem;
+.inicio-der {
+    display: inline-block;
+    width: 54%;
+    vertical-align: middle;
+    background-color: #1e3a46;
+    color: #ffffff;
+    padding: 40px 36px;
 }
 
-.portada p {
-    margin: 0 auto 24px;
-    max-width: 500px;
-    color: #555;
-    line-height: 1.5;
+.etiqueta-inicio {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.78rem;
+    color: #e89b6c;
+    font-weight: bold;
+    margin-bottom: 10px;
 }
 
-.acciones-inicio {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
+.inicio-der h1 {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 2.1rem;
+}
+
+.acciones-verticales {
+    display: block;
 }
 
 .boton {
-    display: inline-block;
-    padding: 10px 18px;
-    background-color: #2e6b2e;
+    display: block;
+    width: 100%;
+    padding: 13px 20px;
+    margin-bottom: 12px;
+    background-color: #c85a17;
     color: #ffffff;
-    border: none;
-    font-size: 0.95rem;
-    font-weight: 600;
+    border: 2px solid #c85a17;
+    font-size: 0.96rem;
+    font-weight: bold;
+    text-align: center;
     cursor: pointer;
 }
 
+.acciones-verticales .boton:last-child {
+    margin-bottom: 0;
+}
+
 .boton:hover {
-    background-color: #245524;
+    background-color: #ad4c11;
+    border-color: #ad4c11;
     text-decoration: none;
 }
 
-.boton-secundario {
-    background-color: #1e3a46;
+.boton-contorno {
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
 }
 
-.boton-secundario:hover {
-    background-color: #152a33;
-}
-
-.titulo-pagina {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 18px;
-}
-
-.titulo-pagina h1 {
-    margin: 0;
+.boton-contorno:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
     color: #1e3a46;
-    font-size: 1.65rem;
 }
 
-.contador {
+.boton-ancho {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.barra-superior {
+    background-color: #ffffff;
+    border: 1px solid #dfd8cc;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+}
+
+.titulo-con-logo {
+    display: inline-block;
+    width: 58%;
+    vertical-align: middle;
+}
+
+.mini-logo {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 12px;
+}
+
+.titulo-con-logo div {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.sobretitulo {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #c85a17;
+    font-weight: bold;
+}
+
+.barra-superior h1 {
+    margin: 2px 0 0;
+    color: #1e3a46;
+    font-size: 1.55rem;
+}
+
+.enlaces-arriba {
+    display: inline-block;
+    width: 40%;
+    vertical-align: middle;
+    text-align: right;
+}
+
+.enlaces-arriba a {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 9px 15px;
+    background-color: #f3efe7;
+    border: 1px solid #d5cdc0;
+    color: #1e3a46;
+    font-weight: bold;
     font-size: 0.9rem;
-    color: #5b6d65;
-    font-weight: 600;
+}
+
+.enlaces-arriba a:hover {
+    background-color: #e6dfd2;
+    text-decoration: none;
+}
+
+.enlaces-arriba a.enlace-destacado {
+    background-color: #c85a17;
+    border-color: #c85a17;
+    color: #ffffff;
+}
+
+.enlaces-arriba a.enlace-destacado:hover {
+    background-color: #ad4c11;
 }
 
 .mensaje {
-    padding: 12px 15px;
-    margin-bottom: 18px;
-    border-left: 4px solid #2e6b2e;
+    padding: 13px 16px;
+    margin-bottom: 20px;
     background-color: #e8f3e8;
     color: #1e4620;
+    font-weight: bold;
 }
 
 .mensaje a {
     margin-left: 8px;
-    font-weight: 600;
     text-decoration: underline;
 }
 
 .mensaje.error {
     background-color: #fbeaea;
-    border-left-color: #b33a3a;
     color: #7c2424;
 }
 
+.rejilla-catalogo {
+    display: block;
+}
+
 .tabla-contenedor {
+    display: inline-block;
+    width: 68%;
+    vertical-align: top;
     background-color: #ffffff;
-    border: 1px solid #d9e0dc;
+    border: 1px solid #dfd8cc;
     overflow-x: auto;
 }
 
@@ -136,120 +235,140 @@ table {
     border-collapse: collapse;
 }
 
-th, td {
-    padding: 12px 14px;
+th,
+td {
+    padding: 14px 16px;
     text-align: left;
-    border-bottom: 1px solid #e5eae7;
+    border-bottom: 1px solid #ebe5da;
     vertical-align: middle;
 }
 
 th {
-    background-color: #eef3f1;
-    color: #1e3a46;
-    font-size: 0.92rem;
+    background-color: #1e3a46;
+    color: #ffffff;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #faf8f3;
+}
+
+tbody tr:hover {
+    background-color: #f2ede2;
 }
 
 tbody tr:last-child td {
     border-bottom: none;
 }
 
-tbody tr:hover {
-    background-color: #f9fbfa;
+.nombre-fruta {
+    font-weight: bold;
+    color: #1e3a46;
+    font-size: 1rem;
 }
 
-.nombre-fruta {
-    font-weight: 600;
-    color: #1e3a46;
+.precio-fruta {
+    font-weight: bold;
+    color: #c85a17;
 }
 
 .foto-fruta {
-    width: 68px;
-    height: 68px;
+    width: 72px;
+    height: 72px;
     object-fit: cover;
-    border: 1px solid #d9e0dc;
+    border: 1px solid #dfd8cc;
     display: block;
 }
 
 .vacio {
     text-align: center;
-    padding: 28px 14px;
-    color: #666;
+    padding: 32px 16px;
+    color: #666666;
 }
 
 .form-cantidad {
-    display: flex;
-    align-items: center;
-    gap: 6px;
     margin: 0;
+    white-space: nowrap;
 }
 
 .form-cantidad input {
+    display: inline-block;
+    vertical-align: middle;
     width: 68px;
-    padding: 6px 8px;
-    border: 1px solid #c5cec9;
+    padding: 7px 8px;
+    margin-right: 4px;
+    border: 1px solid #c9c0b2;
     font-size: 0.92rem;
+    background-color: #ffffff;
 }
 
 .form-cantidad button {
-    padding: 6px 12px;
+    display: inline-block;
+    vertical-align: middle;
+    padding: 7px 13px;
     background-color: #1e3a46;
     color: #ffffff;
     border: none;
     font-size: 0.88rem;
+    font-weight: bold;
     cursor: pointer;
 }
 
 .form-cantidad button:hover {
-    background-color: #152a33;
+    background-color: #142831;
+}
+
+.panel-lateral {
+    display: inline-block;
+    width: 29%;
+    vertical-align: top;
+    margin-left: 2%;
 }
 
 .panel-eliminar {
-    margin-top: 24px;
     background-color: #ffffff;
-    border: 1px solid #d9e0dc;
-    padding: 18px 20px;
+    border: 1px solid #dfd8cc;
+    padding: 20px;
 }
 
 .panel-eliminar h2 {
-    margin: 0 0 4px;
+    margin: 0 0 14px;
     color: #1e3a46;
     font-size: 1.15rem;
 }
 
-.panel-eliminar p {
-    margin: 0 0 14px;
-    font-size: 0.9rem;
-    color: #666;
-}
-
 .form-eliminar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    display: block;
 }
 
 .form-eliminar label {
-    font-weight: 600;
-    font-size: 0.92rem;
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #1e3a46;
 }
 
 .form-eliminar input {
-    flex: 1;
-    min-width: 200px;
-    max-width: 300px;
-    padding: 8px 10px;
-    border: 1px solid #c5cec9;
+    display: block;
+    width: 100%;
+    padding: 9px 10px;
+    margin-bottom: 10px;
+    border: 1px solid #c9c0b2;
     font-size: 0.95rem;
 }
 
 .form-eliminar button {
-    padding: 8px 16px;
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
     background-color: #b33a3a;
     color: #ffffff;
     border: none;
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: bold;
     cursor: pointer;
 }
 
@@ -259,36 +378,26 @@ tbody tr:hover {
 
 .form-caja {
     background-color: #ffffff;
-    border: 1px solid #d9e0dc;
-    padding: 24px;
-    max-width: 500px;
+    border: 1px solid #dfd8cc;
+    padding: 28px;
 }
 
 .campo {
-    margin-bottom: 16px;
-}
-
-.fila-campos {
-    display: flex;
-    gap: 14px;
-}
-
-.fila-campos .campo {
-    flex: 1;
+    margin-bottom: 18px;
 }
 
 .form-caja label {
     display: block;
     margin-bottom: 6px;
-    font-weight: 600;
+    font-weight: bold;
     font-size: 0.92rem;
     color: #1e3a46;
 }
 
 .form-caja input {
     width: 100%;
-    padding: 9px 10px;
-    border: 1px solid #c5cec9;
+    padding: 10px 12px;
+    border: 1px solid #c9c0b2;
     font-size: 0.95rem;
 }
 
@@ -296,26 +405,36 @@ tbody tr:hover {
 .form-eliminar input:focus,
 .form-cantidad input:focus {
     outline: none;
-    border-color: #2e6b2e;
+    border-color: #1e3a46;
 }
 
-.volver {
-    margin-top: 22px;
-    font-size: 0.95rem;
-}
+@media (max-width: 780px) {
+    .contenedor-inicio {
+        padding-top: 24px;
+    }
 
-.volver a {
-    font-weight: 600;
-}
+    .inicio-izq,
+    .inicio-der,
+    .titulo-con-logo,
+    .enlaces-arriba,
+    .tabla-contenedor,
+    .panel-lateral {
+        display: block;
+        width: 100%;
+        margin-left: 0;
+    }
 
-.volver span {
-    margin: 0 8px;
-    color: #99a6a0;
-}
+    .enlaces-arriba {
+        text-align: left;
+        margin-top: 14px;
+    }
 
-@media (max-width: 640px) {
-    .fila-campos {
-        flex-direction: column;
-        gap: 0;
+    .enlaces-arriba a {
+        margin-left: 0;
+        margin-right: 8px;
+    }
+
+    .panel-lateral {
+        margin-top: 20px;
     }
 }

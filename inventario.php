@@ -60,20 +60,30 @@ if ($es_error) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frutería Borrás</title>
+    <title>Inventario - Frutería Borrás</title>
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-    <main class="contenedor">
-        <div class="titulo-pagina">
-            <h1>Añadir nuevo producto</h1>
+    <main class="contenedor contenedor-estrecho">
+        <div class="barra-superior">
+            <div class="titulo-con-logo">
+                <img src="logo.jpg" alt="Frutería Borrás" class="mini-logo">
+                <div>
+                    <span class="sobretitulo">Frutería Borrás</span>
+                    <h1>Añadir producto</h1>
+                </div>
+            </div>
+            <div class="enlaces-arriba">
+                <a href="index.html">Inicio</a>
+                <a href="catalogo.php" class="enlace-destacado">Ver catálogo</a>
+            </div>
         </div>
 
         <?php if ($mensaje !== "") { ?>
             <div class="mensaje <?php echo $clase_mensaje; ?>">
                 <?php echo htmlspecialchars($mensaje); ?>
                 <?php if (!$es_error) { ?>
-                    <a href="catalogo.php">Ver en el catálogo</a>
+                    <a href="catalogo.php">Ir al catálogo</a>
                 <?php } ?>
             </div>
         <?php } ?>
@@ -84,16 +94,14 @@ if ($es_error) {
                 <input type="text" id="nombre" name="nombre" placeholder="Ej: Manzana" value="<?php echo htmlspecialchars($nombre); ?>" required>
             </div>
 
-            <div class="fila-campos">
-                <div class="campo">
-                    <label for="precio">Precio (€)</label>
-                    <input type="number" id="precio" name="precio" step="0.01" min="0" placeholder="Ej: 1.95" value="<?php echo htmlspecialchars($precio); ?>" required>
-                </div>
+            <div class="campo">
+                <label for="precio">Precio (€)</label>
+                <input type="number" id="precio" name="precio" step="0.01" min="0" placeholder="Ej: 1.95" value="<?php echo htmlspecialchars($precio); ?>" required>
+            </div>
 
-                <div class="campo">
-                    <label for="cantidad">Cantidad</label>
-                    <input type="number" id="cantidad" name="cantidad" min="0" placeholder="Ej: 30" value="<?php echo htmlspecialchars($cantidad); ?>" required>
-                </div>
+            <div class="campo">
+                <label for="cantidad">Cantidad</label>
+                <input type="number" id="cantidad" name="cantidad" min="0" placeholder="Ej: 30" value="<?php echo htmlspecialchars($cantidad); ?>" required>
             </div>
 
             <div class="campo">
@@ -101,14 +109,8 @@ if ($es_error) {
                 <input type="text" id="imagen" name="imagen" placeholder="https://ejemplo.com/manzana.jpg" value="<?php echo htmlspecialchars($imagen); ?>" required>
             </div>
 
-            <button type="submit" class="boton">Guardar</button>
+            <button type="submit" class="boton boton-ancho">Guardar</button>
         </form>
-
-        <div class="volver">
-            <a href="index.html">Volver al inicio</a>
-            <span>|</span>
-            <a href="catalogo.php">Ver catálogo</a>
-        </div>
     </main>
 </body>
 </html>

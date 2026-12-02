@@ -56,18 +56,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 $resultado = $conn->query("SELECT id, nombre, precio, cantidad, imagen FROM frutas ORDER BY id ASC");
 
-if ($resultado) {
-    $total_frutas = $resultado->num_rows;
-} else {
-    $total_frutas = 0;
-}
-
-if ($total_frutas === 1) {
-    $texto_productos = "1 producto";
-} else {
-    $texto_productos = $total_frutas . " productos";
-}
-
 if ($es_error) {
     $clase_mensaje = "error";
 } else {
@@ -84,9 +72,18 @@ if ($es_error) {
 </head>
 <body>
     <main class="contenedor">
-        <div class="titulo-pagina">
-            <h1>Catálogo de frutas</h1>
-            <span class="contador"><?php echo $texto_productos; ?></span>
+        <div class="barra-superior">
+            <div class="titulo-con-logo">
+                <img src="logo.jpg" alt="Frutería Borrás" class="mini-logo">
+                <div>
+                    <span class="sobretitulo">Frutería Borrás</span>
+                    <h1>Catálogo de frutas</h1>
+                </div>
+            </div>
+            <div class="enlaces-arriba">
+                <a href="index.html">Inicio</a>
+                <a href="inventario.php" class="enlace-destacado">Añadir producto</a>
+            </div>
         </div>
 
         <?php if ($mensaje !== "") { ?>
@@ -95,59 +92,56 @@ if ($es_error) {
             </div>
         <?php } ?>
 
-        <div class="tabla-contenedor">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nombre</th>
-                        <th>Precio</th>
-                        <th>Cantidad</th>
-                        <th>Imagen</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if ($resultado && $resultado->num_rows > 0) { ?>
-                        <?php while ($fila = $resultado->fetch_assoc()) { ?>
+        <div class="rejilla-catalogo">
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if ($resultado && $resultado->num_rows > 0) { ?>
+                            <?php while ($fila = $resultado->fetch_assoc()) { ?>
+                                <tr>
+                                    <td>
+                                        <img class="foto-fruta" src="<?php echo htmlspecialchars($fila["imagen"]); ?>" alt="<?php echo htmlspecialchars($fila["nombre"]); ?>">
+                                    </td>
+                                    <td class="nombre-fruta"><?php echo htmlspecialchars($fila["nombre"]); ?></td>
+                                    <td class="precio-fruta"><?php echo number_format((float)$fila["precio"], 2, ",", "."); ?> €</td>
+                                    <td>
+                                        <form class="form-cantidad" method="POST" action="catalogo.php">
+                                            <input type="hidden" name="id" value="<?php echo (int)$fila["id"]; ?>">
+                                            <input type="number" name="cantidad" value="<?php echo (int)$fila["cantidad"]; ?>" min="0" required>
+                                            <button type="submit" name="actualizar">Actualizar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php } ?>
+                        <?php } else { ?>
                             <tr>
-                                <td class="nombre-fruta"><?php echo htmlspecialchars($fila["nombre"]); ?></td>
-                                <td><?php echo number_format((float)$fila["precio"], 2, ",", "."); ?> €</td>
-                                <td>
-                                    <form class="form-cantidad" method="POST" action="catalogo.php">
-                                        <input type="hidden" name="id" value="<?php echo (int)$fila["id"]; ?>">
-                                        <input type="number" name="cantidad" value="<?php echo (int)$fila["cantidad"]; ?>" min="0" required>
-                                        <button type="submit" name="actualizar">Cambiar</button>
-                                    </form>
-                                </td>
-                                <td>
-                                    <img class="foto-fruta" src="<?php echo htmlspecialchars($fila["imagen"]); ?>" alt="<?php echo htmlspecialchars($fila["nombre"]); ?>">
+                                <td colspan="4" class="vacio">
+                                    No hay frutas en el catálogo todavía. <a href="inventario.php">Añade la primera</a>.
                                 </td>
                             </tr>
                         <?php } ?>
-                    <?php } else { ?>
-                        <tr>
-                            <td colspan="4" class="vacio">
-                                No hay frutas en el catálogo todavía. <a href="inventario.php">Añade la primera desde Inventario</a>.
-                            </td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
+                    </tbody>
+                </table>
+            </div>
 
-        <section class="panel-eliminar">
-            <h2>Eliminar producto</h2>
-            <p>Introduce el nombre exacto de la fruta que deseas dar de baja.</p>
-            <form class="form-eliminar" method="POST" action="catalogo.php">
-                <label for="nombre_eliminar">Nombre de la fruta:</label>
-                <input type="text" id="nombre_eliminar" name="nombre_eliminar" placeholder="Ej: Manzana Golden" required>
-                <button type="submit" name="eliminar">Eliminar</button>
-            </form>
-        </section>
-
-        <div class="volver">
-            <a href="index.html">Volver al inicio</a>
-            <span>|</span>
-            <a href="inventario.php">Añadir nuevo producto</a>
+            <aside class="panel-lateral">
+                <div class="panel-eliminar">
+                    <h2>Eliminar producto</h2>
+                    <form class="form-eliminar" method="POST" action="catalogo.php">
+                        <label for="nombre_eliminar">Nombre de la fruta</label>
+                        <input type="text" id="nombre_eliminar" name="nombre_eliminar" placeholder="Ej: Manzana Golden" required>
+                        <button type="submit" name="eliminar">Eliminar</button>
+                    </form>
+                </div>
+            </aside>
         </div>
     </main>
 </body>
